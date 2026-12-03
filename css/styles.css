@@ -266,6 +266,16 @@ main {
   color: var(--color-text-primary);
 }
 
+.hero-intro {
+  margin: 0.5rem auto 0;
+  max-width: 640px;
+  color: var(--color-text-secondary);
+}
+
+.hero--photo .hero-intro {
+  color: var(--color-text-primary);
+}
+
 @media (max-width: 800px) {
   .hero--photo {
     background:
