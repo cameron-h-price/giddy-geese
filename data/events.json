@@ -34,7 +34,8 @@
       "date": "2026-12-12",
       "time": "21:00-03:00",
       "location": "Tante Toos, Stratumseind, Eindhoven",
-      "description": "Christmas Party in a Locker Room. Join us on December 12 at Tante Toos on Stratumseind in Eindhoven, from 9PM until 3AM. Be there!",
+      "description": "Christmas Party in a Locker Room. Join us on December 12 at Tante Toos on Stratumseind in Eindhoven, from 9PM until 3AM. Free entry. Be there!",
+      "free": true,
       "lineup": ["Casanova", "Rinax", "Madstew", "Cmun Selecta", "Silly Goose", "Short K1ng"]
     }
   ]

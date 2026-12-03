@@ -63,6 +63,7 @@ function buildMeta(event) {
   meta.appendChild(buildMetaItem('fa-solid fa-calendar', formatDate(event._when)));
   meta.appendChild(buildMetaItem('fa-solid fa-clock', event.time));
   meta.appendChild(buildMetaItem('fa-solid fa-location-dot', event.location, googleMapsUrl(event.location)));
+  if (event.free) meta.appendChild(buildMetaItem('fa-solid fa-ticket', 'Free entry'));
   return meta;
 }
 

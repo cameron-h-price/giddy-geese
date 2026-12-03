@@ -11,7 +11,7 @@ Website: {{ site.url }}/
 ## Events
 {% assign events = site.data.events.events | where_exp: "e", "e.hidden != true" | sort: "date" | reverse -%}
 {% for e in events -%}
-- {{ e.date }} {{ e.time }}: **{{ e.name }}** at {{ e.location }}{% if e.lineup.size > 0 %}. Line-up: {{ e.lineup | join: ", " }}{% endif %}
+- {{ e.date }} {{ e.time }}: **{{ e.name }}** at {{ e.location }}{% if e.free %} (free entry){% endif %}{% if e.lineup.size > 0 %}. Line-up: {{ e.lineup | join: ", " }}{% endif %}
 {% endfor %}
 Full list: {{ "/events.html" | absolute_url }}
 

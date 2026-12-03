@@ -27,7 +27,7 @@ async function initNextEvent() {
 
   const dateLabel = next._when.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
   titleEl.textContent = next.name;
-  descEl.textContent = `${dateLabel} · ${next.location}`;
+  descEl.textContent = `${dateLabel} · ${next.location}${next.free ? ' · Free entry' : ''}`;
 
   if (next.poster?.trim()) {
     posterEl.src = next.poster;
