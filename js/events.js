@@ -64,6 +64,7 @@ function buildMeta(event) {
   meta.appendChild(buildMetaItem('fa-solid fa-clock', event.time));
   meta.appendChild(buildMetaItem('fa-solid fa-location-dot', event.location, googleMapsUrl(event.location)));
   if (event.free) meta.appendChild(buildMetaItem('fa-solid fa-ticket', 'Free entry'));
+  if (event.perk) meta.appendChild(buildMetaItem('fa-solid fa-champagne-glasses', event.perk));
   return meta;
 }
 
