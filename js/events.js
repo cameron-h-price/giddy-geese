@@ -65,6 +65,7 @@ function buildMeta(event) {
   meta.appendChild(buildMetaItem('fa-solid fa-location-dot', event.location, googleMapsUrl(event.location)));
   if (event.free) meta.appendChild(buildMetaItem('fa-solid fa-ticket', 'Free entry'));
   if (event.perk) meta.appendChild(buildMetaItem('fa-solid fa-champagne-glasses', event.perk));
+  if (event.ra) meta.appendChild(buildMetaItem('fa-solid fa-arrow-up-right-from-square', 'On Resident Advisor', event.ra));
   return meta;
 }
 

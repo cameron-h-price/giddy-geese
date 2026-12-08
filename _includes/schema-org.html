@@ -71,6 +71,9 @@
     "description": {{ e.description | jsonify }},
     {%- endif %}
     "url": {{ "/events.html" | absolute_url | jsonify }},
+    {%- if e.ra and e.ra != "" %}
+    "sameAs": {{ e.ra | jsonify }},
+    {%- endif %}
     {%- if e.free %}
     "isAccessibleForFree": true,
     "offers": {"@type": "Offer", "price": 0, "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": {{ "/events.html" | absolute_url | jsonify }}},
