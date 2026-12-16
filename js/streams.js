@@ -116,15 +116,47 @@ function buildJoinPanel(join, socialLookup) {
     }
     const ul = document.createElement('ul');
     for (const item of join.list) {
-      const li = document.createElement('li');
-      li.textContent = item;
-      ul.appendChild(li);
+      ul.appendChild(buildListItem(item));
     }
     body.appendChild(ul);
   }
 
   details.appendChild(body);
   return details;
+}
+
+/*
+ * A list line is a string, or { text, more_label, more }: then "more" stays
+ * hidden behind a small "or…" button that reveals it inline.
+ */
+function buildListItem(item) {
+  const li = document.createElement('li');
+  if (typeof item === 'string') {
+    li.textContent = item;
+    return li;
+  }
+  li.appendChild(document.createTextNode(item.text ?? ''));
+  if (item.more?.trim()) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'stream-more-btn';
+    btn.textContent = item.more_label || 'more…';
+    btn.setAttribute('aria-expanded', 'false');
+
+    const more = document.createElement('span');
+    more.className = 'stream-more';
+    more.hidden = true;
+    more.textContent = ` ${(item.more_label || '').replace(/[….]+$/, '')} ${item.more}`.replace(/\s+/g, ' ');
+
+    btn.addEventListener('click', () => {
+      more.hidden = false;
+      btn.remove();
+    });
+    li.appendChild(document.createTextNode(' '));
+    li.appendChild(btn);
+    li.appendChild(more);
+  }
+  return li;
 }
 
 function buildPlatformLink(platform) {

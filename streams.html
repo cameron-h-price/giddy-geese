@@ -34,7 +34,7 @@ scripts:
         <p><strong>{{ st.join.button }}</strong> {{ st.join.text }}:
           {%- for id in st.join.links %}{% assign soc = site.data.socials.socials | where: "id", id | first %}{% if soc %} <a href="{{ soc.url }}">{{ soc.label }}</a>{% unless forloop.last %},{% endunless %}{% endif %}{% endfor %}</p>
         {%- if st.join.list_title %}<p>{{ st.join.list_title }}:</p>{% endif %}
-        <ul>{% for item in st.join.list %}<li>{{ item }}</li>{% endfor %}</ul>
+        <ul>{% for item in st.join.list %}<li>{% if item.text %}{{ item.text }} {{ item.more_label | remove: "…" }} {{ item.more }}{% else %}{{ item }}{% endif %}</li>{% endfor %}</ul>
         {%- endif %}
       </li>
       {%- endfor %}

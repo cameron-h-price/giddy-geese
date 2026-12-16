@@ -36,7 +36,12 @@
           "2 hour set",
           "Own Headphones",
           "No hard drugs",
-          "No GenAI. No YouTube rips."
+          "No GenAI. No YouTube rips.",
+          {
+            "text": "Comfortable with CDJs or Vinyl",
+            "more_label": "or…",
+            "more": "able to bring and setup own live production setup"
+          }
         ]
       },
       "poster": "assets/images/VertPoster.jpg"

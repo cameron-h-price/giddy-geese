@@ -251,7 +251,7 @@ Edit `data/streams.json`. It has two lists:
 }
 ```
 
-`links` are `id`s from `data/socials.json`, shown as round icon buttons (its icon, URL and label), so a changed handle or link only needs changing there. Every field inside `join` is optional except `button`.
+`links` are `id`s from `data/socials.json`, shown as round icon buttons (its icon, URL and label), so a changed handle or link only needs changing there. Every field inside `join` is optional except `button`. A `list` line can also be `{ "text": "Comfortable with CDJs or Vinyl", "more_label": "or…", "more": "able to bring…" }`: the `more` part stays hidden behind a small `or…` button that reveals it in the line.
 
 `poster` (optional) is a poster image for the card, same convention as event posters. If omitted or the file fails to load, a placeholder is shown instead.
 
