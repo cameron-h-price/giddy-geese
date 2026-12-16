@@ -310,6 +310,10 @@ main {
   margin-bottom: var(--grid-gap);
 }
 
+.dj-grid + .placeholder-note {
+  margin-top: var(--grid-gap);
+}
+
 /* ─── Prose (text-heavy pages, e.g. Code of Conduct) ─────── */
 
 .prose {
