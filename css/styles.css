@@ -978,6 +978,14 @@ a.lineup-tag:hover {
   font-size: 1.05rem;
 }
 
+/* Stream cards: day + time, easy to spot */
+.feature-card .stream-when {
+  color: var(--color-text-primary);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.feature-card .stream-when i { color: var(--color-accent); margin-right: 0.15rem; }
+
 /* Stream cards: "want to play?" button that opens a panel in place */
 .stream-join { margin: 0.25rem 0 0.5rem; }
 .stream-join summary {

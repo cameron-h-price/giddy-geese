@@ -30,7 +30,11 @@ function buildStreamCard(stream, platformLookup, socialLookup) {
   }
 
   const meta = document.createElement('p');
-  meta.textContent = `Every ${stream.day} · ${stream.time}`;
+  meta.className = 'stream-when';
+  const icon = document.createElement('i');
+  icon.className = 'fa-regular fa-clock';
+  meta.appendChild(icon);
+  meta.appendChild(document.createTextNode(` Every ${stream.day} · ${stream.time}`));
   card.appendChild(meta);
 
   // Concept text box — blank lines in "description" start a new paragraph
