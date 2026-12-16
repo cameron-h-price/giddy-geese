@@ -14,13 +14,20 @@ function resolvePoster(stream) {
   return stream.poster?.trim() || PLACEHOLDER_POSTER;
 }
 
-function buildStreamCard(stream, platformLookup) {
+function buildStreamCard(stream, platformLookup, socialLookup) {
   const card = document.createElement('article');
   card.className = 'feature-card';
 
   const title = document.createElement('h3');
   title.textContent = stream.title;
   card.appendChild(title);
+
+  if (stream.subtitle?.trim()) {
+    const sub = document.createElement('p');
+    sub.className = 'stream-subtitle';
+    sub.textContent = stream.subtitle;
+    card.appendChild(sub);
+  }
 
   const meta = document.createElement('p');
   meta.textContent = `Every ${stream.day} · ${stream.time}`;
@@ -38,6 +45,10 @@ function buildStreamCard(stream, platformLookup) {
     card.appendChild(box);
   }
 
+  if (stream.join) {
+    card.appendChild(buildJoinPanel(stream.join, socialLookup));
+  }
+
   const platform = platformLookup.get(stream.platform);
   if (platform) {
     card.appendChild(buildPlatformLink(platform));
@@ -51,6 +62,65 @@ function buildStreamCard(stream, platformLookup) {
   card.appendChild(poster);
 
   return card;
+}
+
+/*
+ * "Want to play?" panel: a button that opens in place (<details>), with a line
+ * of text, icon links (ids from data/socials.json) and a list.
+ */
+function buildJoinPanel(join, socialLookup) {
+  const details = document.createElement('details');
+  details.className = 'stream-join';
+
+  const summary = document.createElement('summary');
+  summary.textContent = join.button || 'Want to play?';
+  details.appendChild(summary);
+
+  const body = document.createElement('div');
+  body.className = 'stream-join-body';
+
+  if (join.text?.trim()) {
+    const p = document.createElement('p');
+    p.textContent = join.text;
+    body.appendChild(p);
+  }
+
+  const links = (join.links ?? []).map(id => socialLookup.get(id)).filter(Boolean);
+  if (links.length) {
+    const row = document.createElement('div');
+    row.className = 'stream-join-links';
+    for (const s of links) {
+      const a = document.createElement('a');
+      a.href = s.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.title = s.label;
+      a.setAttribute('aria-label', s.label);
+      const i = document.createElement('i');
+      i.className = s.icon;
+      a.appendChild(i);
+      row.appendChild(a);
+    }
+    body.appendChild(row);
+  }
+
+  if (join.list?.length) {
+    if (join.list_title?.trim()) {
+      const h = document.createElement('h4');
+      h.textContent = join.list_title;
+      body.appendChild(h);
+    }
+    const ul = document.createElement('ul');
+    for (const item of join.list) {
+      const li = document.createElement('li');
+      li.textContent = item;
+      ul.appendChild(li);
+    }
+    body.appendChild(ul);
+  }
+
+  details.appendChild(body);
+  return details;
 }
 
 function buildPlatformLink(platform) {
@@ -100,6 +170,16 @@ async function init() {
   }
   const platformLookup = new Map(platforms.map(p => [p.label, p]));
 
+  // Social links for the "want to play?" panels; without them the panels just show no icons
+  let socialLookup = new Map();
+  try {
+    const res = await fetch('data/socials.json');
+    if (res.ok) {
+      const socials = (await res.json()).socials ?? [];
+      socialLookup = new Map(socials.map(s => [s.id, s]));
+    }
+  } catch { /* leave the map empty */ }
+
   const streams = data.streams ?? [];
   if (streams.length === 0) {
     showMessage(grid, 'No streams scheduled right now.');
@@ -107,7 +187,7 @@ async function init() {
   }
 
   for (const stream of streams) {
-    grid.appendChild(buildStreamCard(stream, platformLookup));
+    grid.appendChild(buildStreamCard(stream, platformLookup, socialLookup));
   }
 }
 

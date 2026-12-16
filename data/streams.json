@@ -1,17 +1,44 @@
 {
   "platforms": [
-    { "label": "Twitch", "url": "https://www.twitch.tv/giddygeese", "icon": "fa-brands fa-twitch" },
-    { "label": "Kick", "url": "https://kick.com/giddygeese", "icon": "fa-solid fa-tower-broadcast" },
-    { "label": "Noderunners Radio", "url": "https://noderunnersradio.com/", "icon": "fa-solid fa-link" }
+    {
+      "label": "Twitch",
+      "url": "https://www.twitch.tv/giddygeese",
+      "icon": "fa-brands fa-twitch"
+    },
+    {
+      "label": "Kick",
+      "url": "https://kick.com/giddygeese",
+      "icon": "fa-solid fa-tower-broadcast"
+    },
+    {
+      "label": "Noderunners Radio",
+      "url": "https://noderunnersradio.com/",
+      "icon": "fa-solid fa-link"
+    }
   ],
   "streams": [
     {
       "title": "House Music Host Train",
+      "subtitle": "A Weekly Online Festival!",
       "day": "Monday",
       "time": "20:00",
       "platform": "Kick",
-      "description": "A weekly house music stream to start the week, live on Kick every Monday night.",
-      "_todo_antoine": "ANTOINE: placeholder line by Cameron. Replace 'description' with 1-3 sentences on the concept (what a host train is, who plays, how to get involved). See ANTOINE-TODO.md.",
+      "join": {
+        "button": "Want to play Live to a Global Audience?",
+        "text": "Link/Send us one of your sets",
+        "links": [
+          "instagram",
+          "whatsapp"
+        ],
+        "list_title": "Need to Knows",
+        "list": [
+          "Stream live on Kick from our Eindhoven home studio.",
+          "2 hour set",
+          "Own Headphones",
+          "No hard drugs",
+          "No GenAI. No YouTube rips."
+        ]
+      },
       "poster": "assets/images/VertPoster.jpg"
     },
     {

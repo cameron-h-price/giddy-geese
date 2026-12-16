@@ -4,26 +4,28 @@ From the GG meeting on 22 Nov 2026: **"Update texts on the website for meetups, 
 
 Search this repo for `ANTOINE` to find every spot. This file isn't published on the site.
 
-## 1. House Music Host Train + Treasure Thursdays (stream concept boxes)
+## 1. Treasure Thursdays (stream concept box)
 
-**Where:** `data/streams.json`, the `"description"` field of each stream. Each stream also has an `"_todo_antoine"` note next to it.
+The House Music Host Train text is done (Cameron, 16 Dec 2026): subheading + a "Want to play" panel, see the README. Only Treasure Thursdays is left here.
 
-- Each card on the Upcoming Streams page shows the text in a box under the day and time.
+**Where:** `data/streams.json`, the `"description"` field of each stream. The Treasure Thursdays stream has an `"_todo_antoine"` note next to it.
+
+- The card on the Upcoming Streams page shows the text in a box under the day and time.
 - It's plain text, 1–3 short sentences. For a second paragraph, put `\n\n` inside the text.
 - Keep the double quotes around the text. If your text contains a `"`, write it as `\"`.
-- Right now each has a placeholder line Cameron wrote. Replace it with the real concept: what the stream is, who plays, and how people can join in or tune in.
+- Right now it has a placeholder line Cameron wrote. Replace it with the real concept: what the stream is, who plays, and how people can join in or tune in.
 - When you're done, **delete the `"_todo_antoine"` line** (and the comma at the end of the line before it, if it's the last field).
 
 Example:
 
 ```json
 {
-  "title": "House Music Host Train",
-  "day": "Monday",
-  "time": "20:00",
-  "platform": "Kick",
+  "title": "Treasure Thursdays",
+  "day": "Thursday",
+  "time": "19:00",
+  "platform": "Noderunners Radio",
   "description": "First sentence about the concept.\n\nOptional second paragraph.",
-  "poster": "assets/images/VertPoster.jpg"
+  "poster": "assets/images/TreasureThursdaysPoster.png"
 }
 ```
 

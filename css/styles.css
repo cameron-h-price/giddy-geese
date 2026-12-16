@@ -969,3 +969,71 @@ a.lineup-tag:hover {
 }
 .stream-concept p { margin: 0; }
 .stream-concept p + p { margin-top: 0.6rem; }
+
+/* Stream cards: accent subheading under the title */
+.feature-card .stream-subtitle {
+  margin: -0.25rem 0 0;
+  color: var(--color-accent);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+/* Stream cards: "want to play?" button that opens a panel in place */
+.stream-join { margin: 0.25rem 0 0.5rem; }
+.stream-join summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  background: var(--color-accent);
+  color: var(--color-bg);
+  border-radius: var(--card-radius);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  transition: background 0.18s ease;
+}
+.stream-join summary::-webkit-details-marker { display: none; }
+.stream-join summary::after {
+  content: "";
+  width: 0.45em;
+  height: 0.45em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 0.18s ease;
+}
+.stream-join[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+.stream-join summary:hover { background: var(--color-accent-hover); }
+.stream-join-body {
+  margin-top: 0.6rem;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--card-radius);
+  padding: 1rem 1.15rem;
+  color: var(--color-text-primary);
+  line-height: 1.55;
+}
+.stream-join-body p { margin: 0; color: var(--color-text-primary); }
+.stream-join-links { display: flex; gap: 0.6rem; margin: 0.7rem 0 0.2rem; }
+.stream-join-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  font-size: 1.25rem;
+  text-decoration: none;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+.stream-join-links a:hover { color: var(--color-accent); border-color: var(--color-border-hover); }
+.stream-join-body h4 {
+  margin: 1rem 0 0.4rem;
+  color: var(--color-accent);
+  font-size: 1rem;
+}
+.stream-join-body ul { margin: 0; padding-left: 1.2rem; }
+.stream-join-body li { margin: 0.15rem 0; }

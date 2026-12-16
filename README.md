@@ -237,6 +237,22 @@ Edit `data/streams.json`. It has two lists:
 
 ` in the JSON) to start a new paragraph. Leave it `""` to hide the box.
 
+`subtitle` (optional) is a short accent-coloured line under the title (HMHT: "A Weekly Online Festival!").
+
+`join` (optional) adds a button that opens a panel in place (a `<details>` element), for DJs who want to play:
+
+```json
+"join": {
+  "button": "Want to play Live to a Global Audience?",
+  "text": "Link/Send us one of your sets",
+  "links": ["instagram", "whatsapp"],
+  "list_title": "Need to Knows",
+  "list": ["2 hour set", "Own Headphones"]
+}
+```
+
+`links` are `id`s from `data/socials.json`, shown as round icon buttons (its icon, URL and label), so a changed handle or link only needs changing there. Every field inside `join` is optional except `button`.
+
 `poster` (optional) is a poster image for the card, same convention as event posters. If omitted or the file fails to load, a placeholder is shown instead.
 
 Unlike events, there's no hero/past-event logic here — every entry in `streams` just renders as its own card, in file order.
