@@ -26,13 +26,13 @@
   --color-surface:         #181818;
   --color-surface-hover:   #212121;
   --color-border:          #2c2c2c;
-  --color-border-hover:    #ffd000;
+  --color-border-hover:    #ff9f1c;
 
   --color-text-primary:    #f2f2f2;
   --color-text-secondary:  #888888;
 
-  --color-accent:          #ffd000;
-  --color-accent-hover:    #ffe840;
+  --color-accent:          #ff9f1c;
+  --color-accent-hover:    #ffb54d;
   /* BRAND:COLORS:END */
 
   /* --- Typography --- */
