@@ -255,6 +255,8 @@ Edit `data/streams.json`. It has two lists:
 
 `poster` (optional) is a poster image for the card, same convention as event posters. If omitted or the file fails to load, a placeholder is shown instead.
 
+`id` + `page` (optional) give a stream its own page: `page` is the file the card's title links to, `id` is what that page uses to pick its stream. House Music Host Train has one, `hmht.html` (share it as **giddygeese.nl/hmht**). It shows only HMHT and reads everything from the same `streams.json` entry, except the `description:` (which repeats the day and time) and `image:` in its front matter, used for search and link previews.
+
 Unlike events, there's no hero/past-event logic here — every entry in `streams` just renders as its own card, in file order.
 
 ---

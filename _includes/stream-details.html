@@ -1,0 +1,11 @@
+{%- comment -%} Plain-HTML details of one stream, for crawlers that don't run JS. Pass the stream in as "stream". {%- endcomment -%}
+{%- assign st = include.stream -%}
+{%- if st.subtitle %}<p><strong>{{ st.subtitle }}</strong></p>{% endif %}
+<p>Every {{ st.day }} at {{ st.time }}{% if st.platform %} on {{ st.platform }}{% endif %}</p>
+{%- if st.description and st.description != "" %}<p>{{ st.description | newline_to_br }}</p>{% endif %}
+{%- if st.join %}
+<p><strong>{{ st.join.button }}</strong> {{ st.join.text }}:
+  {%- for id in st.join.links %}{% assign soc = site.data.socials.socials | where: "id", id | first %}{% if soc %} <a href="{{ soc.url }}">{{ soc.label }}</a>{% unless forloop.last %},{% endunless %}{% endif %}{% endfor %}</p>
+{%- if st.join.list_title %}<p>{{ st.join.list_title }}:</p>{% endif %}
+<ul>{% for item in st.join.list %}<li>{% if item.text %}{{ item.text }} {{ item.more_label | remove: "…" }} {{ item.more }}{% else %}{{ item }}{% endif %}</li>{% endfor %}</ul>
+{%- endif %}

@@ -1,0 +1,25 @@
+---
+layout: default
+title: House Music Host Train — GiddyGeese
+active: streams
+description: "House Music Host Train: a weekly online festival, live on Kick every Monday at 20:00 from our Eindhoven home studio."
+image: /assets/images/VertPoster.jpg
+scripts:
+  - /js/streams.js
+---
+{%- comment -%} HMHT only: never shows the other streams. The content is the "hmht" entry in data/streams.json. {%- endcomment -%}
+{%- assign hmht = site.data.streams.streams | where: "id", "hmht" | first -%}
+<header class="site-header">
+  <h1 class="page-title">{{ hmht.title }}</h1>
+</header>
+
+<main>
+  <section class="page-section">
+    <div id="stream-grid" class="card-grid card-grid--single" data-stream="hmht"></div>
+  </section>
+
+  {%- comment -%} Plain-HTML copy for crawlers that don't run JS. Hidden once JS runs. {%- endcomment %}
+  <section class="page-section static-fallback">
+    {% include stream-details.html stream=hmht %}
+  </section>
+</main>

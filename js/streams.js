@@ -14,13 +14,23 @@ function resolvePoster(stream) {
   return stream.poster?.trim() || PLACEHOLDER_POSTER;
 }
 
-function buildStreamCard(stream, platformLookup, socialLookup) {
+function buildStreamCard(stream, platformLookup, socialLookup, ownPage = false) {
   const card = document.createElement('article');
   card.className = 'feature-card';
 
-  const title = document.createElement('h3');
-  title.textContent = stream.title;
-  card.appendChild(title);
+  // On the stream's own page the <h1> is already the title
+  if (!ownPage) {
+    const title = document.createElement('h3');
+    if (stream.page) {
+      const link = document.createElement('a');
+      link.href = stream.page;
+      link.textContent = stream.title;
+      title.appendChild(link);
+    } else {
+      title.textContent = stream.title;
+    }
+    card.appendChild(title);
+  }
 
   if (stream.subtitle?.trim()) {
     const sub = document.createElement('p');
@@ -182,7 +192,8 @@ function showMessage(container, text, isError = false) {
 
 async function init() {
   const grid = document.getElementById('stream-grid');
-  const platformsEl = document.getElementById('platform-links');
+  const platformsEl = document.getElementById('platform-links'); // not on a stream's own page
+  const onlyId = grid.dataset.stream; // set on a stream's own page, e.g. hmht.html
 
   let data;
   try {
@@ -202,7 +213,7 @@ async function init() {
 
   const platforms = data.platforms ?? [];
   for (const platform of platforms) {
-    platformsEl.appendChild(buildPlatformLink(platform));
+    platformsEl?.appendChild(buildPlatformLink(platform));
   }
   const platformLookup = new Map(platforms.map(p => [p.label, p]));
 
@@ -216,14 +227,14 @@ async function init() {
     }
   } catch { /* leave the map empty */ }
 
-  const streams = data.streams ?? [];
+  const streams = (data.streams ?? []).filter(s => !onlyId || s.id === onlyId);
   if (streams.length === 0) {
     showMessage(grid, 'No streams scheduled right now.');
     return;
   }
 
   for (const stream of streams) {
-    grid.appendChild(buildStreamCard(stream, platformLookup, socialLookup));
+    grid.appendChild(buildStreamCard(stream, platformLookup, socialLookup, Boolean(onlyId)));
   }
 }
 
