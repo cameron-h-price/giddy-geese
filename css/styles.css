@@ -961,6 +961,16 @@ a.lineup-tag:hover {
    Hidden as soon as JS runs (the layout adds .js to <html>). */
 .js .static-fallback { display: none; }
 
+/* A stream's own page (hmht.html): one centred card */
+.card-grid--single {
+  max-width: 32rem;
+  margin-inline: auto;
+}
+
+/* Stream cards: title that links to the stream's own page */
+.feature-card h3 a { color: inherit; }
+.feature-card h3 a:hover { color: var(--color-accent); }
+
 /* Stream cards: the concept text box under the day/time line */
 .stream-concept {
   background: var(--color-bg);
