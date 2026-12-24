@@ -21,14 +21,7 @@ function buildStreamCard(stream, platformLookup, socialLookup, ownPage = false) 
   // On the stream's own page the <h1> is already the title
   if (!ownPage) {
     const title = document.createElement('h3');
-    if (stream.page) {
-      const link = document.createElement('a');
-      link.href = stream.page;
-      link.textContent = stream.title;
-      title.appendChild(link);
-    } else {
-      title.textContent = stream.title;
-    }
+    title.textContent = stream.title;
     card.appendChild(title);
   }
 
