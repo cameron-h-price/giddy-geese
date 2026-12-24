@@ -241,7 +241,7 @@ Edit `data/streams.json`. It has two lists:
 
 `subtitle` (optional) is a short accent-coloured line under the title (HMHT: "A Weekly Online Festival!").
 
-`join` (optional) adds a button that opens a panel in place (a `<details>` element), for DJs who want to play:
+`join` (optional) adds a button that opens a panel in place (a `<details>` element), for DJs who want to play. On the stream's own page (HMHT) the panel is always open, with the button text as its heading:
 
 ```json
 "join": {

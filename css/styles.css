@@ -1023,6 +1023,13 @@ a.lineup-tag:hover {
 }
 .stream-join[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
 .stream-join summary:hover { background: var(--color-accent-hover); }
+/* On a stream's own page the panel is always open: a heading, not a button */
+.stream-join-title {
+  margin: 0;
+  color: var(--color-accent);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
 .stream-join-body {
   margin-top: 0.6rem;
   background: var(--color-bg);

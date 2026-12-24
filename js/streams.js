@@ -53,7 +53,7 @@ function buildStreamCard(stream, platformLookup, socialLookup, ownPage = false) 
   }
 
   if (stream.join) {
-    card.appendChild(buildJoinPanel(stream.join, socialLookup));
+    card.appendChild(buildJoinPanel(stream.join, socialLookup, ownPage));
   }
 
   const platform = platformLookup.get(stream.platform);
@@ -73,15 +73,17 @@ function buildStreamCard(stream, platformLookup, socialLookup, ownPage = false) 
 
 /*
  * "Want to play?" panel: a button that opens in place (<details>), with a line
- * of text, icon links (ids from data/socials.json) and a list.
+ * of text, icon links (ids from data/socials.json) and a list. With alwaysOpen
+ * (a stream's own page) it's a plain heading and box that can't be closed.
  */
-function buildJoinPanel(join, socialLookup) {
-  const details = document.createElement('details');
-  details.className = 'stream-join';
+function buildJoinPanel(join, socialLookup, alwaysOpen = false) {
+  const panel = document.createElement(alwaysOpen ? 'div' : 'details');
+  panel.className = 'stream-join';
 
-  const summary = document.createElement('summary');
-  summary.textContent = join.button || 'Want to play?';
-  details.appendChild(summary);
+  const heading = document.createElement(alwaysOpen ? 'h2' : 'summary');
+  if (alwaysOpen) heading.className = 'stream-join-title';
+  heading.textContent = join.button || 'Want to play?';
+  panel.appendChild(heading);
 
   const body = document.createElement('div');
   body.className = 'stream-join-body';
@@ -124,8 +126,8 @@ function buildJoinPanel(join, socialLookup) {
     body.appendChild(ul);
   }
 
-  details.appendChild(body);
-  return details;
+  panel.appendChild(body);
+  return panel;
 }
 
 /*
