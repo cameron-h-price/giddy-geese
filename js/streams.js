@@ -121,7 +121,7 @@ function buildJoinPanel(join, socialLookup, alwaysOpen = false) {
     }
     const ul = document.createElement('ul');
     for (const item of join.list) {
-      ul.appendChild(buildListItem(item));
+      ul.appendChild(buildListItem(item, alwaysOpen));
     }
     body.appendChild(ul);
   }
@@ -132,9 +132,10 @@ function buildJoinPanel(join, socialLookup, alwaysOpen = false) {
 
 /*
  * A list line is a string, or { text, more_label, more }: then "more" stays
- * hidden behind a small "or…" button that reveals it inline.
+ * hidden behind a small "or…" button that reveals it inline. With showMore
+ * (a stream's own page) it's always shown and there's no button.
  */
-function buildListItem(item) {
+function buildListItem(item, showMore = false) {
   const li = document.createElement('li');
   if (typeof item === 'string') {
     li.textContent = item;
@@ -142,16 +143,20 @@ function buildListItem(item) {
   }
   li.appendChild(document.createTextNode(item.text ?? ''));
   if (item.more?.trim()) {
+    const more = document.createElement('span');
+    more.className = 'stream-more';
+    more.textContent = ` ${(item.more_label || '').replace(/[….]+$/, '')} ${item.more}`.replace(/\s+/g, ' ');
+    if (showMore) {
+      li.appendChild(more);
+      return li;
+    }
+    more.hidden = true;
+
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'stream-more-btn';
     btn.textContent = item.more_label || 'more…';
     btn.setAttribute('aria-expanded', 'false');
-
-    const more = document.createElement('span');
-    more.className = 'stream-more';
-    more.hidden = true;
-    more.textContent = ` ${(item.more_label || '').replace(/[….]+$/, '')} ${item.more}`.replace(/\s+/g, ' ');
 
     btn.addEventListener('click', () => {
       more.hidden = false;
