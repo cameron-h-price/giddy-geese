@@ -42,7 +42,7 @@
   ]
 }
 </script>
-{%- if page.url == "/" or page.url == "/index.html" or page.url == "/events.html" %}
+{%- if page.url == "/" or page.url == "/index.html" or page.url == "/events" %}
 {%- assign events = site.data.events.events | where_exp: "e", "e.hidden != true" | sort: "date" -%}
 {%- if events.size > 0 %}
 <script type="application/ld+json">

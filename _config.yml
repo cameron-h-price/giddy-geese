@@ -11,6 +11,10 @@ lang: en
 # fallbacks and schema.org markup, and still publishes the JSON for the JS.
 data_dir: data
 
+# Page URLs without .html (canonicals, sitemap, page.url). Jekyll still writes
+# events.html etc., so GitHub Pages serves both /events and /events.html.
+permalink: /:title
+
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap

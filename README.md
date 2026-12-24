@@ -373,6 +373,6 @@ All data files live in `data/` (`_config.yml` sets `data_dir: data`). Jekyll rea
 - **schema.org JSON-LD** (`_includes/schema-org.html`): the collective as a `MusicGroup` on every page, plus a `MusicEvent` per event on the home and events pages. Google event results and AI assistants read this.
 - **Static fallbacks**: a plain-HTML event list on `events.html` and a DJ list on `djs.html` (`.static-fallback`). Crawlers that don't run JS see real content. The layout adds a `js` class to `<html>` as soon as JS runs, which hides them for visitors.
 - **`llms.txt`**: a markdown summary for AI crawlers.
-- **Meta/OG tags** via `jekyll-seo-tag` (each page's `description:` front matter, else the site description in `_config.yml`), plus `sitemap.xml` via `jekyll-sitemap`, plus `robots.txt`.
+- **Meta/OG tags** via `jekyll-seo-tag` (each page's `description:` front matter, else the site description in `_config.yml`), plus `sitemap.xml` via `jekyll-sitemap`, plus `robots.txt`. Canonicals and sitemap URLs have no `.html`, because of the `permalink` line in `_config.yml`.
 
 Give any new page a one-sentence `description:` in its front matter, **in double quotes** (a bare colon in the text breaks the front matter and the page loses its layout).
