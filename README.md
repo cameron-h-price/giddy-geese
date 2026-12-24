@@ -40,6 +40,8 @@ Page content goes here — this is inserted into {{ content }} in _layouts/defau
 
 Shared markup lives in `_layouts/default.html` (page shell) and `_includes/nav.html` / `_includes/footer.html` (nav + footer, included on every page).
 
+Link to pages without `.html` (`/events`, not `/events.html`). GitHub Pages serves both from the same file, so old `.html` links keep working. Keep the files themselves named `something.html`.
+
 ---
 
 ## Adding a DJ

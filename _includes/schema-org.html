@@ -31,7 +31,7 @@
     {
       "@type": "Person",
       "name": {{ m.name | jsonify }},
-      "url": {{ "/djs.html#" | append: m.id | absolute_url | jsonify }}
+      "url": {{ "/djs#" | append: m.id | absolute_url | jsonify }}
       {%- assign links = "" | split: "" -%}
       {%- for pair in m.socials -%}{%- if pair[1] != "" -%}{%- assign links = links | push: pair[1] -%}{%- endif -%}{%- endfor -%}
       {%- if links.size > 0 %},
@@ -70,13 +70,13 @@
     {%- if e.description and e.description != "" %}
     "description": {{ e.description | jsonify }},
     {%- endif %}
-    "url": {{ "/events.html" | absolute_url | jsonify }},
+    "url": {{ "/events" | absolute_url | jsonify }},
     {%- if e.ra and e.ra != "" %}
     "sameAs": {{ e.ra | jsonify }},
     {%- endif %}
     {%- if e.free %}
     "isAccessibleForFree": true,
-    "offers": {"@type": "Offer", "price": 0, "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": {{ "/events.html" | absolute_url | jsonify }}},
+    "offers": {"@type": "Offer", "price": 0, "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": {{ "/events" | absolute_url | jsonify }}},
     {%- endif %}
     "organizer": {"@id": {{ org_id | jsonify }}},
     "performer": [

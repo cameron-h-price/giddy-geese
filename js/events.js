@@ -29,7 +29,7 @@ function buildLineup(names, lookup) {
     tag.className = 'lineup-tag';
     tag.textContent = name;
     if (id) {
-      tag.href = `djs.html#${id}`;
+      tag.href = `djs#${id}`;
     }
     wrap.appendChild(tag);
   }
