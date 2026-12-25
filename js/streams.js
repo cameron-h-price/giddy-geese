@@ -21,14 +21,7 @@ function buildStreamCard(stream, platformLookup, socialLookup, ownPage = false) 
   // On the stream's own page the <h1> is already the title
   if (!ownPage) {
     const title = document.createElement('h3');
-    if (stream.page) {
-      const link = document.createElement('a');
-      link.href = stream.page;
-      link.textContent = stream.title;
-      title.appendChild(link);
-    } else {
-      title.textContent = stream.title;
-    }
+    title.textContent = stream.title;
     card.appendChild(title);
   }
 
@@ -60,7 +53,7 @@ function buildStreamCard(stream, platformLookup, socialLookup, ownPage = false) 
   }
 
   if (stream.join) {
-    card.appendChild(buildJoinPanel(stream.join, socialLookup));
+    card.appendChild(buildJoinPanel(stream.join, socialLookup, ownPage));
   }
 
   const platform = platformLookup.get(stream.platform);
@@ -80,15 +73,17 @@ function buildStreamCard(stream, platformLookup, socialLookup, ownPage = false) 
 
 /*
  * "Want to play?" panel: a button that opens in place (<details>), with a line
- * of text, icon links (ids from data/socials.json) and a list.
+ * of text, icon links (ids from data/socials.json) and a list. With alwaysOpen
+ * (a stream's own page) it's a plain heading and box that can't be closed.
  */
-function buildJoinPanel(join, socialLookup) {
-  const details = document.createElement('details');
-  details.className = 'stream-join';
+function buildJoinPanel(join, socialLookup, alwaysOpen = false) {
+  const panel = document.createElement(alwaysOpen ? 'div' : 'details');
+  panel.className = 'stream-join';
 
-  const summary = document.createElement('summary');
-  summary.textContent = join.button || 'Want to play?';
-  details.appendChild(summary);
+  const heading = document.createElement(alwaysOpen ? 'h2' : 'summary');
+  if (alwaysOpen) heading.className = 'stream-join-title';
+  heading.textContent = join.button || 'Want to play?';
+  panel.appendChild(heading);
 
   const body = document.createElement('div');
   body.className = 'stream-join-body';
@@ -126,20 +121,21 @@ function buildJoinPanel(join, socialLookup) {
     }
     const ul = document.createElement('ul');
     for (const item of join.list) {
-      ul.appendChild(buildListItem(item));
+      ul.appendChild(buildListItem(item, alwaysOpen));
     }
     body.appendChild(ul);
   }
 
-  details.appendChild(body);
-  return details;
+  panel.appendChild(body);
+  return panel;
 }
 
 /*
  * A list line is a string, or { text, more_label, more }: then "more" stays
- * hidden behind a small "or…" button that reveals it inline.
+ * hidden behind a small "or…" button that reveals it inline. With showMore
+ * (a stream's own page) it's always shown and there's no button.
  */
-function buildListItem(item) {
+function buildListItem(item, showMore = false) {
   const li = document.createElement('li');
   if (typeof item === 'string') {
     li.textContent = item;
@@ -147,16 +143,20 @@ function buildListItem(item) {
   }
   li.appendChild(document.createTextNode(item.text ?? ''));
   if (item.more?.trim()) {
+    const more = document.createElement('span');
+    more.className = 'stream-more';
+    more.textContent = ` ${(item.more_label || '').replace(/[….]+$/, '')} ${item.more}`.replace(/\s+/g, ' ');
+    if (showMore) {
+      li.appendChild(more);
+      return li;
+    }
+    more.hidden = true;
+
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'stream-more-btn';
     btn.textContent = item.more_label || 'more…';
     btn.setAttribute('aria-expanded', 'false');
-
-    const more = document.createElement('span');
-    more.className = 'stream-more';
-    more.hidden = true;
-    more.textContent = ` ${(item.more_label || '').replace(/[….]+$/, '')} ${item.more}`.replace(/\s+/g, ' ');
 
     btn.addEventListener('click', () => {
       more.hidden = false;

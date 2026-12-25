@@ -26,7 +26,7 @@ scripts:
     <ul>
       {%- for st in site.data.streams.streams %}
       <li>
-        <h3>{% if st.page %}<a href="{{ st.page }}">{{ st.title }}</a>{% else %}{{ st.title }}{% endif %}</h3>
+        <h3>{{ st.title }}</h3>
         {% include stream-details.html stream=st %}
       </li>
       {%- endfor %}

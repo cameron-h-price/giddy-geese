@@ -40,6 +40,8 @@ Page content goes here — this is inserted into {{ content }} in _layouts/defau
 
 Shared markup lives in `_layouts/default.html` (page shell) and `_includes/nav.html` / `_includes/footer.html` (nav + footer, included on every page).
 
+Link to pages without `.html` (`/events`, not `/events.html`). GitHub Pages serves both from the same file, so old `.html` links keep working. Keep the files themselves named `something.html`.
+
 ---
 
 ## Adding a DJ
@@ -239,7 +241,7 @@ Edit `data/streams.json`. It has two lists:
 
 `subtitle` (optional) is a short accent-coloured line under the title (HMHT: "A Weekly Online Festival!").
 
-`join` (optional) adds a button that opens a panel in place (a `<details>` element), for DJs who want to play:
+`join` (optional) adds a button that opens a panel in place (a `<details>` element), for DJs who want to play. On the stream's own page (HMHT) the panel is always open, with the button text as its heading:
 
 ```json
 "join": {
@@ -251,11 +253,11 @@ Edit `data/streams.json`. It has two lists:
 }
 ```
 
-`links` are `id`s from `data/socials.json`, shown as round icon buttons (its icon, URL and label), so a changed handle or link only needs changing there. Every field inside `join` is optional except `button`. A `list` line can also be `{ "text": "Comfortable with CDJs or Vinyl", "more_label": "or…", "more": "able to bring…" }`: the `more` part stays hidden behind a small `or…` button that reveals it in the line.
+`links` are `id`s from `data/socials.json`, shown as round icon buttons (its icon, URL and label), so a changed handle or link only needs changing there. Every field inside `join` is optional except `button`. A `list` line can also be `{ "text": "Comfortable with CDJs or Vinyl", "more_label": "or…", "more": "able to bring…" }`: the `more` part stays hidden behind a small `or…` button that reveals it in the line. On the stream's own page (HMHT) the whole line is always shown, without the button.
 
 `poster` (optional) is a poster image for the card, same convention as event posters. If omitted or the file fails to load, a placeholder is shown instead.
 
-`id` + `page` (optional) give a stream its own page: `page` is the file the card's title links to, `id` is what that page uses to pick its stream. House Music Host Train has one, `hmht.html` (share it as **giddygeese.nl/hmht**). It shows only HMHT and reads everything from the same `streams.json` entry, except the `description:` (which repeats the day and time) and `image:` in its front matter, used for search and link previews.
+`id` (optional) lets a stream have its own page: it's what that page uses to pick its stream. House Music Host Train has one, `hmht.html` (share it as **giddygeese.nl/hmht**). The Streams page deliberately doesn't link to it. It shows only HMHT and reads everything from the same `streams.json` entry, except the `description:` (which repeats the day and time) and `image:` in its front matter, used for search and link previews.
 
 Unlike events, there's no hero/past-event logic here — every entry in `streams` just renders as its own card, in file order.
 
@@ -371,6 +373,6 @@ All data files live in `data/` (`_config.yml` sets `data_dir: data`). Jekyll rea
 - **schema.org JSON-LD** (`_includes/schema-org.html`): the collective as a `MusicGroup` on every page, plus a `MusicEvent` per event on the home and events pages. Google event results and AI assistants read this.
 - **Static fallbacks**: a plain-HTML event list on `events.html` and a DJ list on `djs.html` (`.static-fallback`). Crawlers that don't run JS see real content. The layout adds a `js` class to `<html>` as soon as JS runs, which hides them for visitors.
 - **`llms.txt`**: a markdown summary for AI crawlers.
-- **Meta/OG tags** via `jekyll-seo-tag` (each page's `description:` front matter, else the site description in `_config.yml`), plus `sitemap.xml` via `jekyll-sitemap`, plus `robots.txt`.
+- **Meta/OG tags** via `jekyll-seo-tag` (each page's `description:` front matter, else the site description in `_config.yml`), plus `sitemap.xml` via `jekyll-sitemap`, plus `robots.txt`. Canonicals and sitemap URLs have no `.html`, because of the `permalink` line in `_config.yml`.
 
 Give any new page a one-sentence `description:` in its front matter, **in double quotes** (a bare colon in the text breaks the front matter and the page loses its layout).

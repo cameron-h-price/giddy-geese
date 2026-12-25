@@ -4,17 +4,17 @@
     GiddyGeese
   </a>
   <ul class="nav-links">
-    <li><a href="{{ '/events.html' | relative_url }}"{% if page.active == 'events' %} class="active"{% endif %}>Upcoming Events</a></li>
-    <li><a href="{{ '/streams.html' | relative_url }}"{% if page.active == 'streams' %} class="active"{% endif %}>Upcoming Streams</a></li>
-    <li><a href="{{ '/djs.html' | relative_url }}"{% if page.active == 'djs' %} class="active"{% endif %}>Our DJs &amp; Volunteers</a></li>
-    <li><a href="{{ '/gallery.html' | relative_url }}"{% if page.active == 'gallery' %} class="active"{% endif %}>Gallery</a></li>
+    <li><a href="{{ '/events' | relative_url }}"{% if page.active == 'events' %} class="active"{% endif %}>Upcoming Events</a></li>
+    <li><a href="{{ '/streams' | relative_url }}"{% if page.active == 'streams' %} class="active"{% endif %}>Upcoming Streams</a></li>
+    <li><a href="{{ '/djs' | relative_url }}"{% if page.active == 'djs' %} class="active"{% endif %}>Our DJs &amp; Volunteers</a></li>
+    <li><a href="{{ '/gallery' | relative_url }}"{% if page.active == 'gallery' %} class="active"{% endif %}>Gallery</a></li>
     {% comment %} Mission page hidden until there's a real statement (see README)
-    <li><a href="{{ '/mission.html' | relative_url }}"{% if page.active == 'mission' %} class="active"{% endif %}>Our Mission</a></li>
+    <li><a href="{{ '/mission' | relative_url }}"{% if page.active == 'mission' %} class="active"{% endif %}>Our Mission</a></li>
     {% endcomment %}
-    <li><a href="{{ '/conduct.html' | relative_url }}"{% if page.active == 'conduct' %} class="active"{% endif %}>Code of Conduct &amp; Support</a></li>
+    <li><a href="{{ '/conduct' | relative_url }}"{% if page.active == 'conduct' %} class="active"{% endif %}>Code of Conduct &amp; Support</a></li>
     {% if site.data.donate.kofi_url != "" %}
-    <li><a href="{{ '/donate.html' | relative_url }}"{% if page.active == 'donate' %} class="active"{% endif %}>Donate</a></li>
+    <li><a href="{{ '/donate' | relative_url }}"{% if page.active == 'donate' %} class="active"{% endif %}>Donate</a></li>
     {% endif %}
-    <li><a href="{{ '/contact.html' | relative_url }}"{% if page.active == 'contact' %} class="active"{% endif %}>Contact / Socials</a></li>
+    <li><a href="{{ '/contact' | relative_url }}"{% if page.active == 'contact' %} class="active"{% endif %}>Contact / Socials</a></li>
   </ul>
 </nav>
