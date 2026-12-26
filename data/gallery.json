@@ -1,6 +1,42 @@
 {
   "photos": [
     {
+      "id": "img-3089",
+      "src": "assets/gallery/full/img-3089.jpg",
+      "thumb": "assets/gallery/thumbs/img-3089.jpg",
+      "width": 1200,
+      "height": 1600,
+      "date": "2026-12-13",
+      "album": null,
+      "caption": "",
+      "alt": "DJ with both arms raised behind the decks, goose neon and white wings on the wall behind",
+      "source": "IMG_3089.jpg"
+    },
+    {
+      "id": "img-2860-crop",
+      "src": "assets/gallery/full/img-2860-crop.jpg",
+      "thumb": "assets/gallery/thumbs/img-2860-crop.jpg",
+      "width": 1464,
+      "height": 1600,
+      "date": "2026-12-13",
+      "album": null,
+      "caption": "",
+      "alt": "Partygoer seen from behind, hands up to a tall Santa hat, neon lights at the bar",
+      "source": "IMG_2860-crop.jpg"
+    },
+    {
+      "id": "img-2801",
+      "src": "assets/gallery/full/img-2801.jpg",
+      "thumb": "assets/gallery/thumbs/img-2801.jpg",
+      "width": 1200,
+      "height": 1600,
+      "date": "2026-12-12",
+      "album": null,
+      "caption": "",
+      "alt": "DJ in a Santa hat and denim waistcoat pointing at the crowd from behind the decks",
+      "source": "IMG_2801.jpg"
+    },
+    {
       "id": "img-2260",
       "src": "assets/gallery/full/img-2260.jpg",
       "thumb": "assets/gallery/thumbs/img-2260.jpg",
